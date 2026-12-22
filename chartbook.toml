@@ -48,8 +48,8 @@ tags = [
 access_types = [
     "Public",
 ]
-license = "Public"
-restrictions = "No"
+license = "Copyright Eugene F. Fama and Kenneth R. French; academic-style use allowed"
+restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_bm.parquet"
 date_col = "ds"
@@ -64,12 +64,32 @@ This dataset contains daily returns for 25 portfolios formed on size and book-to
 |--------|-------------|
 | unique_id | Portfolio identifier (e.g., \"SMALL LoBM\", \"BIG HiBM\") |
 | ds | Date |
-| y | Daily return (decimal) |
+| y | Daily value-weighted return (decimal) |
 
 ### Portfolio Construction
 
 Portfolios are formed on Size (market equity) and Book-to-Market (book equity / market equity).
 5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 B/M quintiles.
+
+The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
+Portfolios are formed at the end of each June and held from July to the next June. See
+[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports.html).
+
+### Notes
+
+- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
+- The data start in July 1926.
+- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
+- One day is missing: `SMALL LoBM` on 1933-08-04. Before December 2026 this table held it as a -99.99% return, and
+  one dollar invested in that portfolio in July 1926 became 0.0013 dollars by September 2026 instead of 13.08.
+- For `ME2 BM5` in March 1937, these daily returns compound to +23.3%, while Ken French's monthly file says +6.4%. Most
+  of the gap comes from 1937-03-16 (+17.56%). The values are kept as published.
+
+### Terms of Use
+
+The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
+redistribution of the data in any form. See the
+[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 """
 
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_op]
@@ -98,8 +118,8 @@ tags = [
 access_types = [
     "Public",
 ]
-license = "Public"
-restrictions = "No"
+license = "Copyright Eugene F. Fama and Kenneth R. French; academic-style use allowed"
+restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_op.parquet"
 date_col = "ds"
@@ -114,12 +134,29 @@ This dataset contains daily returns for 25 portfolios formed on size and operati
 |--------|-------------|
 | unique_id | Portfolio identifier |
 | ds | Date |
-| y | Daily return (decimal) |
+| y | Daily value-weighted return (decimal) |
 
 ### Portfolio Construction
 
 Portfolios are formed on Size (market equity) and Operating Profitability.
 5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 OP quintiles.
+
+The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
+Portfolios are formed at the end of each June and held from July to the next June. See
+[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports_me_op.html).
+
+### Notes
+
+- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
+- The data start in July 1963.
+- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
+- No day is missing in the current file.
+
+### Terms of Use
+
+The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
+redistribution of the data in any form. See the
+[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 """
 
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_inv]
@@ -148,8 +185,8 @@ tags = [
 access_types = [
     "Public",
 ]
-license = "Public"
-restrictions = "No"
+license = "Copyright Eugene F. Fama and Kenneth R. French; academic-style use allowed"
+restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_inv.parquet"
 date_col = "ds"
@@ -164,17 +201,34 @@ This dataset contains daily returns for 25 portfolios formed on size and investm
 |--------|-------------|
 | unique_id | Portfolio identifier |
 | ds | Date |
-| y | Daily return (decimal) |
+| y | Daily value-weighted return (decimal) |
 
 ### Portfolio Construction
 
 Portfolios are formed on Size (market equity) and Investment (asset growth).
 5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 investment quintiles.
+
+The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
+Portfolios are formed at the end of each June and held from July to the next June. See
+[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports_me_inv.html).
+
+### Notes
+
+- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
+- The data start in July 1963.
+- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
+- No day is missing in the current file.
+
+### Terms of Use
+
+The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
+redistribution of the data in any form. See the
+[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 """
 
 [charts.french_portfolios_replication]
-name = "Fama-French 25 Portfolios"
-description = "Daily returns for Fama-French 25 portfolios sorted by Size and Book-to-Market"
+name = "Fama-French Corner Portfolios"
+description = "Daily returns for the four corner portfolios of the 5x5 sort on Size and Book-to-Market"
 dataframe = "ftsfr_french_portfolios_25_daily_size_and_bm"
 path = "./_output/french_portfolios_replication.html"
 tags = [
@@ -188,13 +242,14 @@ publications = [
     "Fama and French (1993) - Common risk factors in the returns on stocks and bonds",
 ]
 docs = """
-## Fama-French 25 Portfolios
+## Fama-French Corner Portfolios
 
-Daily returns for 25 portfolios sorted by Size and Book-to-Market.
+Daily value-weighted returns for four of the 25 portfolios sorted by Size and Book-to-Market: the smallest and biggest
+size groups, each with the lowest and highest book-to-market.
 
 ### Portfolio Construction
 
-5x5 = 25 portfolios at intersection of size and B/M quintiles
+5x5 = 25 portfolios at intersection of size and B/M quintiles (NYSE breakpoints, formed each June)
 
 ### Data Source
 
@@ -202,8 +257,8 @@ Ken French Data Library
 """
 
 [charts.french_portfolios_cumulative_returns]
-name = "Fama-French 25 Portfolios Cumulative Returns"
-description = "Cumulative returns showing growth of $1 invested in Fama-French portfolios"
+name = "Fama-French Corner Portfolios Cumulative Returns"
+description = "Growth of $1 invested in the four corner portfolios of the 5x5 sort on Size and Book-to-Market"
 dataframe = "ftsfr_french_portfolios_25_daily_size_and_bm"
 path = "./_output/french_portfolios_cumulative_returns.html"
 tags = [
@@ -217,15 +272,16 @@ publications = [
     "Fama and French (1993) - Common risk factors in the returns on stocks and bonds",
 ]
 docs = """
-## Fama-French 25 Portfolios Cumulative Returns
+## Fama-French Corner Portfolios Cumulative Returns
 
-Cumulative returns showing growth of $1 invested in Fama-French 25 portfolios sorted by Size and Book-to-Market.
+Growth of $1 invested in July 1926 in four of the 25 portfolios sorted by Size and Book-to-Market: the smallest and
+biggest size groups, each with the lowest and highest book-to-market. The scale is logarithmic.
 
 ### Portfolio Construction
 
-5x5 = 25 portfolios at intersection of size and B/M quintiles
+5x5 = 25 portfolios at intersection of size and B/M quintiles (NYSE breakpoints, formed each June)
 
 ### Calculation
 
-Cumulative return = Product of (1 + daily return) over time
+Cumulative return = Product of (1 + daily return) over time. Missing days are skipped.
 """

@@ -11,6 +11,9 @@ BASE_DIR = chartbook.env.get_project_root()
 DATA_DIR = BASE_DIR / "_data"
 MIN_N_ROWS_EXPECTED = 500
 
+# The data library page: "Missing data are indicated by -99.99 or -999."
+MISSING_CODES = [-99.99, -999]
+
 DATA_INFO = {
     "Size and Book-to-Market": {
         "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
@@ -82,19 +85,28 @@ def download_and_extract_data(url, zip, csv, data_dir=DATA_DIR):
     return extracted_csv_path
 
 
-def load_data_into_dataframe(
-    csv_path: Path, equal_weighted: bool = False, check_n_rows: bool = True
-):
+def mask_missing_codes(df_percent):
     """
-    Loads the extracted CSV file into a Pandas DataFrame, dynamically starting
-    after the specified title and optionally filtering the Equal Weighted section.
+    Replaces Ken French's missing-data codes with NaN.
+
+    Expects returns still in percent, as in the CSV files. Only the exact codes
+    are masked, so that large but real returns are kept.
+    """
+    return df_percent.mask(df_percent.isin(MISSING_CODES))
+
+
+def load_data_into_dataframe(csv_path: Path, check_n_rows: bool = True):
+    """
+    Loads the value-weighted returns from the extracted CSV file.
+
+    The file holds several blocks, one after the other: value-weighted returns,
+    equal-weighted returns, number of firms, and so on. Only the first is read.
 
     Parameters:
         csv_path (str): Path to the extracted CSV file.
-        equal_weighted (bool): Whether to filter for the Equal Weighted section.
 
     Returns:
-        pd.DataFrame: DataFrame containing the filtered Fama-French data.
+        pd.DataFrame: Value-weighted returns as decimals, missing days as NaN.
     """
 
     with open(csv_path, "r") as f:
@@ -117,10 +129,7 @@ def load_data_into_dataframe(
         df.iloc[:, 0].str.contains("Average Equal Weighted", na=False)
     ].index[0]
 
-    if equal_weighted:
-        df = df.iloc[(separation_index + 1) :]
-    else:
-        df = df.iloc[:separation_index]
+    df = df.iloc[:separation_index]
 
     df.columns = [col.strip() for col in df.columns]
     df["date"] = df["date"].str.strip()
@@ -138,12 +147,11 @@ def load_data_into_dataframe(
                 + "Validate the csv file or set 'check_n_rows=False'."
             )
 
-    return df.set_index("date").apply(lambda df: df.astype(float) / 100).reset_index()
+    returns_percent = df.set_index("date").astype(float)
+    return (mask_missing_codes(returns_percent) / 100).reset_index()
 
 
-def save_dataframe_to_parquet(
-    df, parquet_name, data_dir=DATA_DIR, equal_weighted=False
-):
+def save_dataframe_to_parquet(df, parquet_name, data_dir=DATA_DIR):
     """
     Saves the DataFrame to a Parquet file.
 
@@ -151,9 +159,6 @@ def save_dataframe_to_parquet(
         df (pd.DataFrame): The DataFrame to save.
         data_dir (Path): Directory where the Parquet file will be saved.
     """
-    if equal_weighted:
-        parquet_name = parquet_name.replace(".parquet", "_equal_weighted.parquet")
-
     output_path = data_dir / parquet_name
     df.to_parquet(output_path)
 
@@ -164,15 +169,9 @@ if __name__ == "__main__":
         csv_path = download_and_extract_data(
             info["url"], info["zip"], info["csv"], data_dir=DATA_DIR
         )
-        for equal_weighted in [False, True]:
-            df = load_data_into_dataframe(csv_path, equal_weighted=equal_weighted)
-            if df.date.value_counts().loc[lambda x: x > 1].any():
-                print(
-                    f"Duplicate dates found in {port} data with equal_weighted={str(equal_weighted)}."
-                )
-                continue
-            save_dataframe_to_parquet(
-                df, info["parquet"], data_dir=DATA_DIR, equal_weighted=equal_weighted
-            )
+        df = load_data_into_dataframe(csv_path)
+        if df["date"].duplicated().any():
+            raise ValueError(f"Duplicate dates found in {port} data.")
+        save_dataframe_to_parquet(df, info["parquet"], data_dir=DATA_DIR)
         os.remove(DATA_DIR / info["csv"])
         os.remove(DATA_DIR / info["zip"])

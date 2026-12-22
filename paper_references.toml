@@ -20,3 +20,18 @@ lessons_learned = [
     "Understanding common risk factors can improve the explanation of stock and bond return variations.",
 ]
 data_url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+
+[Fama2015]
+title = "A five-factor asset pricing model"
+authors = "Eugene F. Fama and Kenneth R. French"
+year = 2015
+journal = "Journal of Financial Economics"
+volume = "116"
+pages = "1-22"
+description = "The paper adds profitability and investment factors to the three-factor model of Fama and French (1993). It is the reference here for the portfolios sorted by size and operating profitability and by size and investment."
+empirical_facts = [
+    "The five-factor model describes average stock returns better than the three-factor model of Fama and French (1993).",
+    "Its main weakness is the low average returns of small stocks that behave like firms that invest a lot despite low profitability.",
+    "Once profitability and investment are included, the value factor is redundant for average returns in the paper's sample.",
+]
+data_url = "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"

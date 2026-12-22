@@ -46,8 +46,8 @@ def convert_wide_to_long_format(df):
     # Reorder columns to match the project convention
     long_df = long_df[["unique_id", "ds", "y"]]
 
-    # Drop NaN values from y column
-    long_df = long_df.dropna(subset=["y"])
+    # Drop missing days (NaN in the wide table), so that they are absent and not zero
+    long_df = long_df.dropna(subset=["y"]).reset_index(drop=True)
 
     return long_df
 

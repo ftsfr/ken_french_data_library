@@ -10,18 +10,18 @@ PROJECT_ROOT = Path(__file__).parent.parent
 DATA_DIR = PROJECT_ROOT / "_data"
 OUTPUT_DIR = PROJECT_ROOT / "_output"
 
+# The corners of the 5x5 sort: smallest and biggest size, lowest and highest B/M
+CORNER_PORTFOLIOS = ["SMALL LoBM", "SMALL HiBM", "BIG LoBM", "BIG HiBM"]
+
 
 def generate_french_portfolios_chart():
-    """Generate Fama-French portfolio returns time series chart."""
+    """Generate daily returns chart for the four corner portfolios."""
     # Load French portfolio returns data
     df = pd.read_parquet(DATA_DIR / "ftsfr_french_portfolios_25_daily_size_and_bm.parquet")
 
-    # Sample to monthly for better visualization if daily data
     df['ds'] = pd.to_datetime(df['ds'])
 
-    # Get a subset of unique_ids for cleaner visualization (first 5)
-    unique_ids = df['unique_id'].unique()[:5]
-    df_subset = df[df['unique_id'].isin(unique_ids)]
+    df_subset = df[df['unique_id'].isin(CORNER_PORTFOLIOS)]
 
     # Create line chart
     fig = px.line(
@@ -29,10 +29,11 @@ def generate_french_portfolios_chart():
         x="ds",
         y="y",
         color="unique_id",
-        title="Fama-French 25 Portfolios (Size and Book-to-Market)",
+        category_orders={"unique_id": CORNER_PORTFOLIOS},
+        title="Daily Returns: Four Corner Portfolios of the 5x5 Size and Book-to-Market Sort",
         labels={
             "ds": "Date",
-            "y": "Return",
+            "y": "Daily Return",
             "unique_id": "Portfolio"
         }
     )
@@ -55,15 +56,13 @@ def generate_french_portfolios_chart():
 
 
 def generate_french_cumulative_returns_chart():
-    """Generate Fama-French portfolio cumulative returns time series chart."""
+    """Generate cumulative returns chart for the four corner portfolios."""
     # Load French portfolio returns data
     df = pd.read_parquet(DATA_DIR / "ftsfr_french_portfolios_25_daily_size_and_bm.parquet")
 
     df['ds'] = pd.to_datetime(df['ds'])
 
-    # Get the same subset of unique_ids as the returns chart (first 5)
-    unique_ids = df['unique_id'].unique()[:5]
-    df_subset = df[df['unique_id'].isin(unique_ids)]
+    df_subset = df[df['unique_id'].isin(CORNER_PORTFOLIOS)]
 
     # Calculate cumulative returns
     df_subset = df_subset.sort_values(['unique_id', 'ds'])
@@ -77,7 +76,8 @@ def generate_french_cumulative_returns_chart():
         x="ds",
         y="cumulative",
         color="unique_id",
-        title="Fama-French 25 Portfolios Cumulative Returns (Size and Book-to-Market)",
+        category_orders={"unique_id": CORNER_PORTFOLIOS},
+        title="Cumulative Returns: Four Corner Portfolios of the 5x5 Size and Book-to-Market Sort",
         labels={
             "ds": "Date",
             "cumulative": "Cumulative Return (Growth of $1)",

@@ -9,10 +9,25 @@ sorted by Size and various characteristics (Book-to-Market, Operating Profitabil
 
 Data is publicly available from [Ken French's Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
 
-## Reference
+The authors allow academic-style use (summary statistics, charts, figures) and do not allow
+redistribution of the data.
 
-Fama, Eugene F., and Kenneth R. French. "The cross-section of expected stock returns."
-The Journal of Finance 47.2 (1992): 427-465.
+## What the returns are
+
+- **Value-weighted** daily returns, in decimals. They are raw total returns, not in excess of the bill rate.
+- Quintile breakpoints use **NYSE** stocks only, so the portfolios do not hold equal numbers of stocks.
+  Portfolios are formed again at the end of each June.
+- Size x Book-to-Market starts in July 1926, the other two sorts in July 1963.
+- Days that Ken French codes as missing (-99.99 or -999) are left out. There is one:
+  `SMALL LoBM` on 1933-08-04.
+
+## References
+
+Fama, Eugene F., and Kenneth R. French. "Common risk factors in the returns on stocks and bonds."
+Journal of Financial Economics 33.1 (1993): 3-56. (Size x Book-to-Market)
+
+Fama, Eugene F., and Kenneth R. French. "A five-factor asset pricing model."
+Journal of Financial Economics 116.1 (2015): 1-22. (Size x Operating Profitability, Size x Investment)
 """
 
 # %%
@@ -70,8 +85,9 @@ size_bm_wide = size_bm_df.pivot(index='ds', columns='unique_id', values='y')
 summary_stats = size_bm_wide.describe().T
 summary_stats['annualized_mean'] = summary_stats['mean'] * 252
 summary_stats['annualized_std'] = summary_stats['std'] * (252 ** 0.5)
-summary_stats['sharpe'] = summary_stats['annualized_mean'] / summary_stats['annualized_std']
-summary_stats[['count', 'annualized_mean', 'annualized_std', 'sharpe', 'min', 'max']]
+# Raw returns: the bill rate is not subtracted, so this is not a Sharpe ratio
+summary_stats['mean_over_std'] = summary_stats['annualized_mean'] / summary_stats['annualized_std']
+summary_stats[['count', 'annualized_mean', 'annualized_std', 'mean_over_std', 'min', 'max']]
 
 # %%
 """
@@ -91,7 +107,7 @@ print(f"  Number of portfolios: {len(size_bm_wide.columns)}")
 """
 ## Cumulative Returns - Size x Book-to-Market Portfolios
 
-Let's visualize the cumulative returns for a selection of portfolios.
+Cumulative returns for the four corner portfolios: smallest and biggest size, lowest and highest B/M.
 """
 
 # %%
@@ -121,7 +137,7 @@ else:
 """
 ## Correlation Matrix - Size x Book-to-Market Portfolios
 
-Showing correlation between a subset of portfolios.
+Correlation of daily returns for the first ten portfolios in alphabetical order.
 """
 
 # %%
@@ -143,13 +159,15 @@ sns.heatmap(
     cbar_kws={"shrink": 0.8},
     annot_kws={"size": 8}
 )
-plt.title('Correlation Matrix: Fama-French Portfolios (Size x B/M)', fontsize=12)
+plt.title('Correlation Matrix: Ten of the 25 Portfolios (Size x B/M)', fontsize=12)
 plt.tight_layout()
 plt.show()
 
 # %%
 """
 ## Distribution of Daily Returns
+
+The first four portfolios in alphabetical order.
 """
 
 # %%
