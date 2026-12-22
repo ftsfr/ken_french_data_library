@@ -66,8 +66,8 @@ July to the next June. Ken French's pages give the details for
 ## Data Notes
 
 - **Missing codes (fixed in December 2026).** Ken French codes missing data as -99.99 or -999, in percent. The pull
-  used to divide these by 100 like any return, so `SMALL LoBM` had a return of -99.99% on 1933-08-04. This is the
-  only such cell in the files. One dollar invested in `SMALL LoBM` in July 1926 became 0.0013 dollars by September
+  used to divide these by 100 like any return, so in the files that end in September 2026 `SMALL LoBM` had a return of -99.99% on 1933-08-04.
+  This is the only such cell in those files (the file of early 2025 showed 0.00% for that day). One dollar invested in `SMALL LoBM` in July 1926 became 0.0013 dollars by September
   2026 instead of 13.08 (the monthly file gives 13.15), and its annualized mean was 11.8% instead of 12.8%. The
   codes are now masked and the day is left out.
 - **A disagreement in the source.** For `ME2 BM5` in March 1937, the daily file compounds to +23.3% and the monthly

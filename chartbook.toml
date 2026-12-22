@@ -80,8 +80,9 @@ Portfolios are formed at the end of each June and held from July to the next Jun
 - Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
 - The data start in July 1926.
 - Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
-- One day is missing: `SMALL LoBM` on 1933-08-04. Before December 2026 this table held it as a -99.99% return, and
-  one dollar invested in that portfolio in July 1926 became 0.0013 dollars by September 2026 instead of 13.08.
+- In the files that end in September 2026, one day is missing: `SMALL LoBM` on 1933-08-04. The November 2026 build of
+  this table held it as a -99.99% return, and one dollar invested in that portfolio in July 1926 became 0.0013 dollars
+  by September 2026 instead of 13.08. Ken French's file of early 2025 showed 0.00% for that day.
 - For `ME2 BM5` in March 1937, these daily returns compound to +23.3%, while Ken French's monthly file says +6.4%. Most
   of the gap comes from 1937-03-16 (+17.56%). The values are kept as published.
 

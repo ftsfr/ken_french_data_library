@@ -18,8 +18,8 @@ redistribution of the data.
 - Quintile breakpoints use **NYSE** stocks only, so the portfolios do not hold equal numbers of stocks.
   Portfolios are formed again at the end of each June.
 - Size x Book-to-Market starts in July 1926, the other two sorts in July 1963.
-- Days that Ken French codes as missing (-99.99 or -999) are left out. There is one:
-  `SMALL LoBM` on 1933-08-04.
+- Days that Ken French codes as missing (-99.99 or -999) are left out. In the files that
+  end in September 2026 there is one: `SMALL LoBM` on 1933-08-04.
 
 ## References
 
