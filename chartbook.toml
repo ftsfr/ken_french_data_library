@@ -11,16 +11,16 @@ os_compatibility = [
     "Linux",
     "MacOS",
 ]
-requires_chartbook = ">=0.6.0"
+requires_chartbook = ">=0.7.1.dev0"
 
 [scripts]
-build = "doit"
+build = "uv run doit"
 
 [notebooks.summary_ken_french_ipynb]
 name = "summary_ken_french_ipynb"
 description = "Summary statistics and visualization of Fama-French portfolio data"
 path = "_output/summary_ken_french_ipynb.ipynb"
-publishable = true
+publish = true
 
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_bm]
 name = "ftsfr_french_portfolios_25_daily_size_and_bm"
@@ -230,7 +230,7 @@ redistribution of the data in any form. See the
 [charts.french_portfolios_replication]
 name = "Fama-French Corner Portfolios"
 description = "Daily returns for the four corner portfolios of the 5x5 sort on Size and Book-to-Market"
-dataframe = "ftsfr_french_portfolios_25_daily_size_and_bm"
+depends_on = ["dataframe/ftsfr_french_portfolios_25_daily_size_and_bm"]
 path = "./_output/french_portfolios_replication.html"
 tags = [
     "portfolios",
@@ -260,7 +260,7 @@ Ken French Data Library
 [charts.french_portfolios_cumulative_returns]
 name = "Fama-French Corner Portfolios Cumulative Returns"
 description = "Growth of $1 invested in the four corner portfolios of the 5x5 sort on Size and Book-to-Market"
-dataframe = "ftsfr_french_portfolios_25_daily_size_and_bm"
+depends_on = ["dataframe/ftsfr_french_portfolios_25_daily_size_and_bm"]
 path = "./_output/french_portfolios_cumulative_returns.html"
 tags = [
     "portfolios",
