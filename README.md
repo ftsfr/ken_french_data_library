@@ -2,6 +2,8 @@
 
 Daily returns of the Fama-French 25 portfolios, in three versions, from Ken French's Data Library.
 
+**Replication.** These are Ken French's own series, with their values unchanged except for the units (see the [replication notes](docs_src/replication_notes.md#data-notes)).
+
 ## What you get
 
 | File in `_data/` | 25 portfolios sorted on size and | From |
