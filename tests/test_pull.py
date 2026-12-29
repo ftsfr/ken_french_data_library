@@ -1,7 +1,14 @@
 """Tests for the Ken French CSV parser, on a small made-up file in the layout of the real ones."""
 
+import io
+import os
+import zipfile
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
+import pull_fama_french_25_portfolios as pull
+import pytest
 
 from pull_fama_french_25_portfolios import load_data_into_dataframe, mask_missing_codes
 
@@ -63,3 +70,16 @@ def test_monthly_dates_and_codes(tmp_path):
 def test_mask_matches_exact_codes_only():
     df = pd.DataFrame({"x": [-99.99, -999.0, -99.98, -100.0, 0.0, 127.94]})
     assert mask_missing_codes(df)["x"].isna().tolist() == [True, True] + [False] * 4
+
+
+@pytest.mark.parametrize("name", ["A_daily.csv", "A_Daily.csv", "A_DAILY.CSV", "A_daily.CSV"])
+def test_capitals_in_the_file_name_do_not_matter(tmp_path, monkeypatch, name):
+    """French changes them. Linux then does not find the file, though a Mac does."""
+    content = io.BytesIO()
+    with zipfile.ZipFile(content, "w") as archive:
+        archive.writestr(name, DAILY_CSV)
+    response = SimpleNamespace(content=content.getvalue(), raise_for_status=lambda: None)
+    monkeypatch.setattr(pull.requests, "get", lambda *args, **kwargs: response)
+    path = pull.download_and_extract_data("url", "a.zip", "A_daily.csv", tmp_path)
+    assert path.name == "A_daily.csv"
+    assert sorted(os.listdir(tmp_path)) == ["A_daily.csv", "a.zip"]  # the name on the disk

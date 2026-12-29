@@ -76,11 +76,12 @@ def download_and_extract_data(url, zip, csv, data_dir=DATA_DIR):
     with zipfile.ZipFile(zip_path, "r") as zip_ref:
         zip_ref.extractall(data_dir)
 
-    # Check if the file was extracted with uppercase extension, change to lowercase
-    # Some of the Ken French files have .CSV as an extension instead of .csv
-    uppercase_csv_path = data_dir / csv.upper()
-    if uppercase_csv_path.exists():
-        uppercase_csv_path.rename(extracted_csv_path)
+    # French changes the capitals in the names now and then (daily or Daily, .csv or .CSV).
+    # On Linux those are different files, so give the file the name that we expect.
+    for path in data_dir.iterdir():
+        if path.name.lower() == csv.lower() and path.name != csv:
+            path.rename(extracted_csv_path)
+            break
 
     return extracted_csv_path
 
