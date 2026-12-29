@@ -106,6 +106,21 @@ def task_format():
     }
 
 
+def task_test():
+    """Check the parser, the pulled files and the datasets."""
+    sorts = ["bm", "op", "inv"]
+    return {
+        "actions": ["python -m pytest -q"],
+        "file_dep": [
+            *sorted(Path("src").glob("*.py")),
+            *sorted(Path("tests").glob("*.py")),
+            *[DATA_DIR / f"french_portfolios_25_daily_size_and_{sort}.parquet" for sort in sorts],
+            *[DATA_DIR / f"ftsfr_french_portfolios_25_daily_size_and_{sort}.parquet" for sort in sorts],
+        ],
+        "verbosity": 2,
+    }
+
+
 notebook_tasks = {
     "summary_ken_french_ipynb": {
         "path": "./src/summary_ken_french_ipynb.py",

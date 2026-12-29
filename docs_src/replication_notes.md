@@ -26,6 +26,36 @@ July to the next June. Ken French's pages give the details for
   and we keep the values as published. In general the two files agree closely: the mean absolute gap is about
   0.02 percentage points per month.
 
+- **Small portfolios hold few stocks in the early years.** Before 1950, 8% to 16% of the portfolio-days have fewer than
+  10 firms. `SMALL LoBM` held one or two firms in 1932 and 1933, when it had daily returns of up to +128%.
+
+## Comparison with the papers
+
+Mean monthly returns in excess of the T-bill rate, in percent, from the daily returns compounded to months. The T-bill
+rate is the one of French's factor file. French revises the returns when CRSP and Compustat change, so small gaps are
+expected.
+
+| Table | Sample | Mean absolute gap of the 25 cells | Largest gap |
+|---|---|---:|---:|
+| Fama and French (1993), Table 2, size and book-to-market | July 1963 - December 1991 | 0.04 | 0.16 |
+| Five-factor paper, Table 1, Panel A, size and book-to-market | July 1963 - December 2012 | 0.02 | 0.06 |
+| Panel B, size and profitability | July 1963 - December 2012 | 0.02 | 0.06 |
+| Panel C, size and investment | July 1963 - December 2012 | 0.01 | 0.03 |
+
+The five-factor numbers come from the draft of November 2013, which is
+[free online](https://www.johnhcochrane.com/s/FF_Five_Factor.pdf). The published paper (2015) ends in December 2013. The
+gap of 0.16 is the portfolio of the fourth size group with the highest book-to-market: 0.88 here and 1.05 in the paper.
+
+## Tests
+
+`uv run doit test` runs the tests in `tests/`, in a few seconds. Tests that need the data are skipped if the files are
+missing.
+
+- `test_pull.py` checks the parser on a small made-up file.
+- `test_data.py` checks the names and order of the portfolios, the trading days, known days, and that the daily and
+  monthly files and the three sorts agree. It also checks that the datasets equal the pulled files, and that they match
+  the tables above.
+
 ## Papers
 
 ### Primary Papers
