@@ -14,6 +14,9 @@ OUTPUT_DIR = BASE_DIR / "_output"
 DATAFRAME_DOCS = sorted(Path("docs_src/dataframes").glob("*.md"))
 OS_TYPE = "nix" if platform.system() != "Windows" else "windows"
 
+# A download that fails stops only the tasks that need it.
+DOIT_CONFIG = {"continue": True}
+
 
 ## Helpers for handling Jupyter Notebook tasks
 os.environ["PYDEVD_DISABLE_FILE_VALIDATION"] = "1"
@@ -68,8 +71,8 @@ def task_config():
     }
 
 
-def task_pull():
-    """Pull Fama-French portfolio data"""
+def task_pull_ken_french():
+    """Pull the Fama-French portfolios from Ken French's website (public)."""
     return {
         "actions": [
             f"python ./src/pull_fama_french_25_portfolios.py",
@@ -83,6 +86,7 @@ def task_pull():
             f"./src/pull_fama_french_25_portfolios.py",
         ],
         "clean": [],
+        "task_dep": ["config"],
     }
 
 
@@ -116,6 +120,7 @@ def task_test():
             *sorted(Path("src").glob("*.py")),
             *sorted(Path("tests").glob("*.py")),
             "chartbook.toml",
+            "dodo.py",
             *DATAFRAME_DOCS,
             *[DATA_DIR / f"french_portfolios_25_daily_size_and_{sort}.parquet" for sort in sorts],
             *[DATA_DIR / f"ftsfr_french_portfolios_25_daily_size_and_{sort}.parquet" for sort in sorts],
