@@ -22,6 +22,11 @@ description = "Summary statistics and visualization of Fama-French portfolio dat
 path = "_output/summary_ken_french_ipynb.ipynb"
 publish = true
 
+[notes.replication_notes]
+name = "Replication notes"
+description = "Method, comparisons with the papers or the source, and limits of the data"
+path = "./docs_src/replication_notes.md"
+
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_bm]
 name = "ftsfr_french_portfolios_25_daily_size_and_bm"
 description = "Daily Fama-French 25 portfolios sorted by Size and Book-to-Market"
