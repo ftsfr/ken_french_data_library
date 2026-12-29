@@ -53,45 +53,7 @@ restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_bm.parquet"
 date_col = "ds"
-docs = """
-## Daily Fama-French 25 Portfolios (Size x Book-to-Market)
-
-This dataset contains daily returns for 25 portfolios formed on size and book-to-market.
-
-### Columns
-
-| Column | Description |
-|--------|-------------|
-| unique_id | Portfolio identifier (e.g., \"SMALL LoBM\", \"BIG HiBM\") |
-| ds | Date |
-| y | Daily value-weighted return (decimal) |
-
-### Portfolio Construction
-
-Portfolios are formed on Size (market equity) and Book-to-Market (book equity / market equity).
-5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 B/M quintiles.
-
-The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
-Portfolios are formed at the end of each June and held from July to the next June. See
-[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports.html).
-
-### Notes
-
-- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
-- The data start in July 1926.
-- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
-- In the files that end in September 2026, one day is missing: `SMALL LoBM` on 1933-08-04. The November 2026 build of
-  this table held it as a -99.99% return, and one dollar invested in that portfolio in July 1926 became 0.0013 dollars
-  by September 2026 instead of 13.08. Ken French's file of early 2025 showed 0.00% for that day.
-- For `ME2 BM5` in March 1937, these daily returns compound to +23.3%, while Ken French's monthly file says +6.4%. Most
-  of the gap comes from 1937-03-16 (+17.56%). The values are kept as published.
-
-### Terms of Use
-
-The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
-redistribution of the data in any form. See the
-[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
-"""
+docs_path = "./docs_src/dataframes/ftsfr_french_portfolios_25_daily_size_and_bm.md"
 
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_op]
 name = "ftsfr_french_portfolios_25_daily_size_and_op"
@@ -124,41 +86,7 @@ restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_op.parquet"
 date_col = "ds"
-docs = """
-## Daily Fama-French 25 Portfolios (Size x Operating Profitability)
-
-This dataset contains daily returns for 25 portfolios formed on size and operating profitability.
-
-### Columns
-
-| Column | Description |
-|--------|-------------|
-| unique_id | Portfolio identifier |
-| ds | Date |
-| y | Daily value-weighted return (decimal) |
-
-### Portfolio Construction
-
-Portfolios are formed on Size (market equity) and Operating Profitability.
-5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 OP quintiles.
-
-The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
-Portfolios are formed at the end of each June and held from July to the next June. See
-[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports_me_op.html).
-
-### Notes
-
-- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
-- The data start in July 1963.
-- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
-- No day is missing in the current file.
-
-### Terms of Use
-
-The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
-redistribution of the data in any form. See the
-[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
-"""
+docs_path = "./docs_src/dataframes/ftsfr_french_portfolios_25_daily_size_and_op.md"
 
 [dataframes.ftsfr_french_portfolios_25_daily_size_and_inv]
 name = "ftsfr_french_portfolios_25_daily_size_and_inv"
@@ -191,41 +119,7 @@ restrictions = "No redistribution of the data in any form"
 pull_method = "Downloaded from Ken French Data Library"
 path = "./_data/ftsfr_french_portfolios_25_daily_size_and_inv.parquet"
 date_col = "ds"
-docs = """
-## Daily Fama-French 25 Portfolios (Size x Investment)
-
-This dataset contains daily returns for 25 portfolios formed on size and investment.
-
-### Columns
-
-| Column | Description |
-|--------|-------------|
-| unique_id | Portfolio identifier |
-| ds | Date |
-| y | Daily value-weighted return (decimal) |
-
-### Portfolio Construction
-
-Portfolios are formed on Size (market equity) and Investment (asset growth).
-5x5 = 25 portfolios at the intersection of 5 size quintiles and 5 investment quintiles.
-
-The breakpoints are quintiles of NYSE stocks only, so the portfolios do not hold equal numbers of stocks.
-Portfolios are formed at the end of each June and held from July to the next June. See
-[Ken French's description](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/tw_5_ports_me_inv.html).
-
-### Notes
-
-- Returns are value-weighted. They are raw total returns, not in excess of the bill rate.
-- The data start in July 1963.
-- Days that Ken French codes as missing (-99.99 or -999) are left out, never filled with zero.
-- No day is missing in the current file.
-
-### Terms of Use
-
-The authors allow academic-style use, such as summary statistics, charts and figures. They do not allow
-redistribution of the data in any form. See the
-[data library page](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
-"""
+docs_path = "./docs_src/dataframes/ftsfr_french_portfolios_25_daily_size_and_inv.md"
 
 [charts.french_portfolios_replication]
 name = "Fama-French Corner Portfolios"
