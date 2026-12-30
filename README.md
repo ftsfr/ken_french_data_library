@@ -19,6 +19,7 @@ Columns: `unique_id` (the portfolio), `ds` (date) and `y` (return, as a decimal)
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). No account is required.
 
 ```bash
+uv tool install chartbook-cli  # once, for every project
 git clone https://github.com/ftsfr/ken_french_data_library.git
 cd ken_french_data_library
 uv run doit
